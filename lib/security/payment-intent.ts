@@ -14,6 +14,7 @@ function canonical(value:string|undefined){
 export function canonicalPaymentIntent(intent:PaymentIntentData):string{
   if(!intent.commandId.trim())throw new Error('invalid_command_id');
   if(!intent.name.trim())throw new Error('invalid_recipient');
+  if(!intent.kind.trim())throw new Error('invalid_payment_kind');
   if(!Number.isSafeInteger(intent.amount)||intent.amount<=0)
     throw new Error('invalid_amount');
 

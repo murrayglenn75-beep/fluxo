@@ -38,6 +38,11 @@ describe('payment intent binding',()=>{
       .not.toBe(await hashPaymentIntent({...intent,key:'attacker@example.test'}));
   });
 
+  it('changes the hash when the payment type changes',async()=>{
+    expect(await hashPaymentIntent(intent))
+      .not.toBe(await hashPaymentIntent({...intent,kind:'Pay a bill'}));
+  });
+
   it('changes the hash when the command id changes',async()=>{
     expect(await hashPaymentIntent(intent))
       .not.toBe(await hashPaymentIntent({...intent,commandId:'command-2'}));
@@ -47,5 +52,6 @@ describe('payment intent binding',()=>{
     await expect(hashPaymentIntent({...intent,amount:0})).rejects.toThrow();
     await expect(hashPaymentIntent({...intent,commandId:' '})).rejects.toThrow();
     await expect(hashPaymentIntent({...intent,name:' '})).rejects.toThrow();
+    await expect(hashPaymentIntent({...intent,kind:' '})).rejects.toThrow('invalid_payment_kind');
   });
 });

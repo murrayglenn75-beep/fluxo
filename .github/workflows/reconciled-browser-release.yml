@@ -24,6 +24,8 @@ jobs:
       - name: Murray Method evidence preflight regression
         run: python3 -m unittest discover -s engineering -p 'test_*.py' -q
       - run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
       - name: Install isolated pinned browser tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/fluxo-browser" --no-audit --no-fund --save-exact playwright@1.64.0 @axe-core/playwright@4.13.0
@@ -48,6 +50,8 @@ jobs:
         run: npm run build:native
       - name: Verify native layout, accessibility, persistence and read-only AI
         run: NODE_PATH="$RUNNER_TEMP/fluxo-browser/node_modules" node tests/browser/release-reconciliation.cjs
+      - name: Verify Dark/System theme and seven accent persistence in Chromium
+        run: NODE_PATH="$RUNNER_TEMP/fluxo-browser/node_modules" node tests/browser/appearance-release.cjs
       - name: Preserve synthetic-data visual evidence
         if: always()
         uses: actions/upload-artifact@v4

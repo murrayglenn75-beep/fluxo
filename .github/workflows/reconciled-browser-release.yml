@@ -24,6 +24,8 @@ jobs:
       - name: Murray Method evidence preflight regression
         run: python3 -m unittest discover -s engineering -p 'test_*.py' -q
       - run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
       - name: Install isolated pinned browser tooling
         run: |
           npm install --prefix "$RUNNER_TEMP/fluxo-browser" --no-audit --no-fund --save-exact playwright@1.64.0 @axe-core/playwright@4.13.0

@@ -26,7 +26,7 @@ async function inspect(page){
 }
 (async()=>{
   await new Promise(resolve=>server.listen(3123,'127.0.0.1',resolve));
-  const browser=await chromium.launch({headless:true});
+  const browser=await chromium.launch({executablePath:process.env.FLUXO_BROWSER_EXECUTABLE||undefined,headless:true});
   try{
     for(const scheme of ['light','dark']){
       const context=await browser.newContext({viewport:{width:390,height:844},colorScheme:scheme});
@@ -39,18 +39,23 @@ async function inspect(page){
         let state=await inspect(page);
         assert.equal(state.theme,'system','System selection must set system DOM theme');
         const systemBackground=state.appBackground;
-        for (const accent of ['Emerald','Blue','Purple','Red','Yellow','Pink','Black']){
-          await page.getByRole('button',{name:accent,exact:true}).click();
-          state=await inspect(page);
-          assert.equal(state.theme,'system');
-          assert.equal(state.accent,accent.toLowerCase());
-          const stored=JSON.parse(state.stored);
-          assert.equal(stored.theme,'system');
-          assert.equal(stored.accent,accent.toLowerCase());
-          await page.reload();
-          await page.getByRole('heading',{name:'Appearance'}).waitFor();
-          assert.equal((await inspect(page)).accent,accent.toLowerCase(),'accent lost on reload');
-          assert.equal((await inspect(page)).theme,'system','system theme lost on reload');
+        for (const theme of ['Dark','System']){
+          const themeKey=theme.toLowerCase();
+          await page.getByRole('button',{name:theme,exact:true}).click();
+          for (const accent of ['Emerald','Blue','Purple','Red','Yellow','Pink','Black']){
+            await page.getByRole('button',{name:accent,exact:true}).click();
+            state=await inspect(page);
+            assert.equal(state.theme,themeKey);
+            assert.equal(state.accent,accent.toLowerCase());
+            const stored=JSON.parse(state.stored);
+            assert.equal(stored.theme,themeKey);
+            assert.equal(stored.accent,accent.toLowerCase());
+            await page.reload();
+            await page.getByRole('heading',{name:'Appearance'}).waitFor();
+            const persisted=await inspect(page);
+            assert.equal(persisted.accent,accent.toLowerCase(),'accent lost on reload');
+            assert.equal(persisted.theme,themeKey,'theme lost on reload');
+          }
         }
         await page.goto('http://127.0.0.1:3123/home/');
         assert.equal((await inspect(page)).theme,'system','system theme lost during navigation');

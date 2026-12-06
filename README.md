@@ -1,5 +1,11 @@
 # Fluxo
 
+**[Watch the 45-second transfer walkthrough](https://glenn-murray-portfolio.vercel.app/projects/fluxo#transfer-walkthrough)**
+
+The recording shows [sandbox candidate `a466ec6`](https://github.com/murrayglenn75-beep/fluxo/pull/62), not the separate live v1.0.0 release below. It uses synthetic funds only; no real transfer occurs. [Candidate browser checks](https://github.com/murrayglenn75-beep/fluxo/actions/runs/47063547955) used Chromium, not a physical phone.
+
+To try the same path, open the [candidate preview](https://fluxo-fintech-ohgfbso0h-murrayglenn75-9604s-projects.vercel.app/login/) (Vercel sign-in required) or run that candidate locally and visit `/login/`. On a narrow viewport, tap **View demo → Activity → More → Transfers**. Use a made-up recipient and amount, choose **Continue → Review details**, then **Approve demo transaction**. Return to **Activity** and reopen the saved sandbox receipt.
+
 > **Independent review:** [Reproduce the checks and inspect the trust boundaries](docs/REVIEWER_QUICKSTART.md). This guide separates documented evidence from production guarantees.
 
 
